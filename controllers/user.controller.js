@@ -33,6 +33,7 @@ async function signUp(req, res) {
     });
 
   } catch (error) {
+    console.error("SERVER ERROR 👉", error);
     res.status(500).json({ message: "Server error" });
   }
 }
@@ -131,4 +132,22 @@ async function updateProfile(req, res) {
   }
 }
 
-module.exports = { signUp, login , logout, updateProfile };
+async function getAllUser(req, res) {
+  try{
+    const users = await User.find().select("-password");
+    res.status(200).json({
+      message:"User feteched Succesfully ",
+      totalUser: users.length,
+      data : users,
+
+    });
+  }
+  catch(error){
+    console.error("Get all users error", error)
+    res.status(500).json({
+      message:"Server error"
+    });
+  }
+}
+
+module.exports = { signUp, login , logout, updateProfile, getAllUser };
